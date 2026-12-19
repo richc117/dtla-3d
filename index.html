@@ -3,8 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#D6E1EF" />
+    <!-- Day or night, as the device is set, until the script says which the page shows (src/app/theme.ts). -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#D6E1EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#4A5376" media="(prefers-color-scheme: dark)" />
     <title>Downtown Los Angeles in 3D</title>
     <meta
       name="description"
@@ -16,21 +18,22 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Downtown LA" />
-    <!-- The list of the city's files is the first thing the script asks for: have it on its way meanwhile. -->
-    <link rel="preload" href="./city/a1/city.json" as="fetch" crossorigin />
+    <!-- The list of the city's files is the first thing the script asks for: have it on its way meanwhile, the day's or the night's. -->
+    <link rel="preload" href="./city/a1/city.json" as="fetch" crossorigin media="(prefers-color-scheme: light)" />
+    <link rel="preload" href="./city/a1-night/city.json" as="fetch" crossorigin media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <!-- City Hall, as `npm run icons` draws it. -->
     <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="./icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <!-- The page's own colour from the first moment, before the stylesheet has come. -->
-    <style>html{background:#d6e1ef}</style>
+    <style>html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark;background:var(--lightningcss-light,#d6e1ef)var(--lightningcss-dark,#4a5376)}@media (prefers-color-scheme:dark){html{--lightningcss-light: ;--lightningcss-dark:initial}}</style>
     <noscript>
       <!-- Nothing here works without scripts: leave the title and the line that says so. -->
       <style>:is(.tools,.dock,.labels,.card,#about-open){display:none}.masthead{min-block-size:40px;padding-inline-end:16px}</style>
     </noscript>
-    <script type="module" crossorigin src="./assets/index-BUOcRV4j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BW9Uj5MY.css">
+    <script type="module" crossorigin src="./assets/index-Rb_h4Knm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CEKcHv7x.css">
     <link rel="canonical" href="https://richc117.github.io/dtla-3d/">
     <meta property="og:url" content="https://richc117.github.io/dtla-3d/">
     <meta property="og:type" content="website">
@@ -113,6 +116,18 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <!-- Day or night: a sun by day, a moon at night, the city asked for. Its name says what a press does. -->
+      <div class="tool-group plate" id="tools-theme">
+        <button type="button" id="theme" class="tool" aria-label="Show the city at night" title="Show the city at night">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.6 14.6A8 8 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           </svg>
         </button>
       </div>
