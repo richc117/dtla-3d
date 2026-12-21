@@ -4,7 +4,7 @@ A model of downtown Los Angeles to turn in your hands: ten landmarks with their 
 
 Open it: https://richc117.github.io/dtla-3d/
 
-This repository holds only the built page, served by GitHub Pages. It was built from version 0c94862 of the project, whose source is not published.
+This repository holds only the built page, served by GitHub Pages. It was built from version 52b1e6b of the project, whose source is not published.
 
 ## Data
 
